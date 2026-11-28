@@ -1,7 +1,5 @@
 const SITE_TIME_ZONE = 'Asia/Shanghai';
-const QUOTE_START_DATE_KEY = '2026-05-11';
 const DEFAULT_DOCUMENT_PATH = 'everlasting/invisible/learning/preliminaries.md';
-const QUOTE_CSV_PATH = '/assets/quotes/poetic_diffs.csv';
 const GUESTBOOK_CACHE_KEY = 'assassinlike.guestbook.profile.v1';
 const GUESTBOOK_REMOTE_POLL_MS = 15000;
 
@@ -33,7 +31,7 @@ const CATEGORY_DEFINITIONS = {
     title: '实验记录',
     titleEn: 'Experiment Logs',
     heading: '实验记录',
-    description: '跑过的实验的复盘：做了什么、得到什么、以及能带走什么',
+    description: '跑过的实验的复盘，整理结果和经验',
     docs: [],
     entries: [],
   },
@@ -141,8 +139,6 @@ for (const doc of DOC_DEFINITIONS) {
 
 const CATEGORY_ORDER = ['experience', 'papers', 'experiments', 'invisible', 'permanence', 'tech', 'minors'];
 
-let quoteCandidatesPromise = null;
-let quotePoolPromise = null;
 const pendingMathHosts = new Set();
 const guestbookState = {
   config: normalizeGuestbookConfig(window.GUESTBOOK_CONFIG),
@@ -169,10 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (page === 'category') {
     initCategoryPage();
-    return;
-  }
-  if (page === 'history') {
-    initHistoryPage();
     return;
   }
   if (page === 'friends') {
@@ -207,37 +199,11 @@ window.addEventListener('mathjax-loaded', () => {
 });
 
 async function initHomePage() {
-  const quoteHost = document.getElementById('daily-quote');
-  const quoteMeta = document.getElementById('daily-quote-meta');
-  const quoteScoreHelp = document.getElementById('quote-score-help');
   const previewsHost = document.getElementById('home-category-previews');
   const friendSitesHost = document.getElementById('friend-sites');
   const guestbookHost = document.getElementById('guestbook');
 
-  const previewsReady = previewsHost ? loadHomeCategoryPreviews(previewsHost) : Promise.resolve();
-
-  if (quoteHost) {
-    try {
-      const quote = await getDailyQuote();
-      quoteHost.textContent = quote.text;
-      if (quoteMeta) {
-        quoteMeta.textContent = `${quote.dateKey} · score ${quote.score.toFixed(2)}`;
-      }
-      if (quoteScoreHelp) {
-        quoteScoreHelp.hidden = false;
-      }
-    } catch (_error) {
-      quoteHost.textContent = 'The quote source is temporarily unavailable.';
-      if (quoteMeta) {
-        quoteMeta.textContent = '';
-      }
-      if (quoteScoreHelp) {
-        quoteScoreHelp.hidden = true;
-      }
-    }
-  }
-
-  await previewsReady;
+  if (previewsHost) await loadHomeCategoryPreviews(previewsHost);
 
   if (friendSitesHost) {
     friendSitesHost.innerHTML = renderFriendSites(shuffledFriendSites());
@@ -1078,48 +1044,6 @@ async function loadCategoryInto(host, category) {
     host.innerHTML = renderCategoryLayout(category, docs);
   }
   enhanceMarkdownHost(host);
-}
-
-async function initHistoryPage() {
-  const host = document.getElementById('history-article');
-  const titleHost = document.getElementById('history-title');
-  const subtitleHost = document.getElementById('history-subtitle');
-
-  document.title = '历史浏览 | assassinlike';
-  if (titleHost) {
-    titleHost.textContent = '历史浏览';
-  }
-  if (subtitleHost) {
-    subtitleHost.textContent = '每天刷新的候选记录';
-  }
-  if (!host) {
-    return;
-  }
-
-  host.innerHTML = '<div class="loading-state">Loading history...</div>';
-  try {
-    const pool = await getQuotePool();
-    const todayKey = getShanghaiDateKey(new Date());
-    const totalDays = Math.max(0, daysBetweenKeys(QUOTE_START_DATE_KEY, todayKey));
-    const items = [];
-
-    for (let offset = totalDays; offset >= 0; offset -= 1) {
-      const dateKey = addDaysToKey(QUOTE_START_DATE_KEY, offset);
-      const quote = pool[offset % pool.length];
-      const active = dateKey === todayKey ? ' is-today' : '';
-      items.push(`
-        <section class="history-item${active}">
-          <div class="history-date">${escapeHtml(dateKey)}</div>
-          <div class="history-quote">${escapeHtml(quote.text)}</div>
-          <div class="history-score">${quote.score.toFixed(2)}</div>
-        </section>
-      `);
-    }
-
-    host.innerHTML = `<div class="history-list">${items.join('')}</div>`;
-  } catch (error) {
-    host.innerHTML = `<div class="error-state">无法加载历史记录。<br>${escapeHtml(error.message)}</div>`;
-  }
 }
 
 async function loadMarkdownInto(host, path, options = {}) {
@@ -1979,179 +1903,6 @@ function rootAssetPath(path) {
   return value.startsWith('everlasting/') ? `/assets/articles/${value.slice('everlasting/'.length)}` : `/${value}`;
 }
 
-function getDailyQuote() {
-  return getQuoteForDate(new Date());
-}
-
-async function getQuotePool() {
-  if (!quotePoolPromise) {
-    quotePoolPromise = loadQuotePool();
-  }
-  return quotePoolPromise;
-}
-
-async function loadQuotePool() {
-  if (!quoteCandidatesPromise) {
-    quoteCandidatesPromise = fetch(QUOTE_CSV_PATH, { cache: 'no-cache' })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Failed to fetch csv (${response.status})`);
-        }
-        return response.text();
-      })
-      .then((text) => buildQuoteCandidates(text));
-  }
-
-  const candidates = await quoteCandidatesPromise;
-  if (!candidates.length) {
-    throw new Error('No quote candidates found.');
-  }
-
-  return createDeterministicPermutation(candidates);
-}
-
-async function getDailyQuoteRecord(date = new Date()) {
-  const pool = await getQuotePool();
-  const dateKey = getShanghaiDateKey(date);
-  const dayIndex = daysBetweenKeys(QUOTE_START_DATE_KEY, dateKey);
-  const safeIndex = mod(dayIndex, pool.length);
-  return {
-    dateKey,
-    ...pool[safeIndex],
-  };
-}
-
-function getQuoteForDate(date) {
-  return getDailyQuoteRecord(date);
-}
-
-function buildQuoteCandidates(csvText) {
-  const rows = parseCsv(csvText);
-  if (!rows.length) {
-    return [];
-  }
-
-  const header = rows[0].map((cell) => cell.trim());
-  const scoreIndex = header.indexOf('score');
-  const cleanedIndex = header.indexOf('cleaned');
-  const versionIndex = header.indexOf('version');
-  const titleIndex = header.indexOf('title');
-  const creatorIndex = header.indexOf('creator');
-  const setIndex = header.indexOf('set_id');
-  const diffIndex = header.indexOf('diff_id');
-
-  const seen = new Set();
-  const candidates = [];
-
-  for (const row of rows.slice(1)) {
-    if (!row.length) continue;
-    const score = Number(row[scoreIndex] ?? '');
-    const cleaned = String(row[cleanedIndex] ?? '').trim();
-    if (!cleaned || Number.isNaN(score) || score <= 9) {
-      continue;
-    }
-
-    const dedupeKey = normalizeQuoteKey(cleaned);
-    if (seen.has(dedupeKey)) {
-      continue;
-    }
-    seen.add(dedupeKey);
-
-    candidates.push({
-      text: cleaned,
-      score,
-      version: String(row[versionIndex] ?? ''),
-      title: String(row[titleIndex] ?? ''),
-      creator: String(row[creatorIndex] ?? ''),
-      setId: String(row[setIndex] ?? ''),
-      diffId: String(row[diffIndex] ?? ''),
-    });
-  }
-
-  return candidates;
-}
-
-function createDeterministicPermutation(items) {
-  const pool = items.slice();
-  const seedSource = pool.map((item) => `${item.text}|${item.score}|${item.version}|${item.diffId}`).join('\n');
-  let seed = hashString(seedSource || 'assassinlike');
-
-  for (let i = pool.length - 1; i > 0; i -= 1) {
-    seed = nextSeed(seed);
-    const j = seed % (i + 1);
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-
-  return pool;
-}
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = '';
-  let i = 0;
-  let inQuotes = false;
-  const input = String(text || '').replace(/^\uFEFF/, '');
-
-  while (i < input.length) {
-    const char = input[i];
-    const next = input[i + 1];
-
-    if (inQuotes) {
-      if (char === '"') {
-        if (next === '"') {
-          cell += '"';
-          i += 2;
-          continue;
-        }
-        inQuotes = false;
-        i += 1;
-        continue;
-      }
-      cell += char;
-      i += 1;
-      continue;
-    }
-
-    if (char === '"') {
-      inQuotes = true;
-      i += 1;
-      continue;
-    }
-
-    if (char === ',') {
-      row.push(cell);
-      cell = '';
-      i += 1;
-      continue;
-    }
-
-    if (char === '\r') {
-      i += 1;
-      continue;
-    }
-
-    if (char === '\n') {
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = '';
-      i += 1;
-      continue;
-    }
-
-    cell += char;
-    i += 1;
-  }
-
-  if (cell.length || row.length) {
-    row.push(cell);
-    rows.push(row);
-  }
-
-  return rows;
-}
-
 function normalizeLineBreaks(text) {
   return String(text || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
 }
@@ -2168,37 +1919,6 @@ function isBlockBoundary(line) {
   return !line || line === '[TOC]' || isHeading(line) || /^\s*>\s?/.test(line) || /^```/.test(line) || /^---+$/.test(line) || isListItem(line);
 }
 
-function normalizeQuoteKey(text) {
-  return String(text || '').trim().replace(/\s+/g, ' ').toLowerCase();
-}
-
-function getShanghaiDateKey(date) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: SITE_TIME_ZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date);
-  const map = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${map.year}-${map.month}-${map.day}`;
-}
-
-function daysBetweenKeys(startKey, endKey) {
-  const start = dateKeyToUtcMs(startKey);
-  const end = dateKeyToUtcMs(endKey);
-  return Math.floor((end - start) / 86400000);
-}
-
-function addDaysToKey(key, offset) {
-  const date = new Date(dateKeyToUtcMs(key) + offset * 86400000);
-  return getShanghaiDateKey(date);
-}
-
-function dateKeyToUtcMs(key) {
-  const [year, month, day] = String(key).split('-').map((value) => Number(value));
-  return Date.UTC(year, month - 1, day);
-}
-
 function formatShanghaiTimestamp(value) {
   const date = value ? new Date(value) : new Date();
   return new Intl.DateTimeFormat('zh-CN', {
@@ -2210,13 +1930,6 @@ function formatShanghaiTimestamp(value) {
     minute: '2-digit',
     hour12: false,
   }).format(date).replace(/\//g, '-');
-}
-
-function mod(value, divisor) {
-  if (!divisor) {
-    return 0;
-  }
-  return ((value % divisor) + divisor) % divisor;
 }
 
 function basename(path) {

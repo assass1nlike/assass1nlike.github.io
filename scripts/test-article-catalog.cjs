@@ -23,17 +23,17 @@ test('all published categories and reader links use the generated catalog', () =
     const paths = context.window.ArticleCatalog.filter(doc => doc.category === id).map(doc => doc.path);
     assert.deepEqual(Array.from(evaluate(`CATEGORY_DEFINITIONS.${id}.docs`)), Array.from(paths));
     for (const path of paths) {
-      assert.ok(existsSync(resolve(root, path)), `Missing public article: ${path}`);
+      assert.ok(existsSync(resolve(root, '.' + context.rootAssetPath(path))), `Missing published copy: ${path}`);
       assert.equal(context.resolveDoc(path).path, path);
       assert.match(context.resolveDoc(path).publishedAt, /^\d{4}-\d{2}-\d{2}$/);
     }
   }
-  assert.equal(context.resolveDoc('newton-residual-gradient').path, 'everlasting/invisible/learning/math-theoretical/newton-residual-gradient.md');
+  assert.equal(context.resolveDoc('newton-residual-gradient').path, 'everlasting/invisible/learning/math-theoretical/published/newton-residual-gradient.md');
   assert.equal(context.resolveDoc('preliminaries').title, '补一些非常basic的知识');
-  assert.equal(evaluate('CATEGORY_DEFINITIONS.invisible.docs.at(-1)'), 'everlasting/invisible/preliminaries.md');
+  assert.equal(evaluate('CATEGORY_DEFINITIONS.invisible.docs.at(-1)'), 'everlasting/invisible/learning/preliminaries.md');
   assert.equal(context.resolveDoc('2025.md').collection, 'annual');
   assert.equal(context.categoryHref('annual'), '/category.html?cat=minors&collection=annual');
-  assert.equal(context.resolveDoc('everlasting/tech/std/claude_web_tool_issues.md').category, 'tech');
+  assert.equal(context.resolveDoc('everlasting/invisible/tech/claude_web_tool_issues.md').category, 'tech');
   const title = context.resolveDoc('least-squares-gd').title;
   assert.equal(context.renderMarkdown(title), `<p>${title}</p>`);
   assert.match(context.renderMarkdown(`[${title}](https://www.bilibili.com/opus/1241268741415632929)`),
@@ -43,15 +43,15 @@ test('all published categories and reader links use the generated catalog', () =
 
 test('public IDs remain unambiguous when other articles have the same filename', () => {
   const { context } = loadCatalog([
-    { path: 'everlasting/invisible/learning/math-theoretical/nested/newton-residual-gradient.md', title: 'Another article',
+    { path: 'everlasting/invisible/learning/math-theoretical/published/nested/newton-residual-gradient.md', title: 'Another article',
       category: 'invisible', aliases: [], publicId: 'nested/newton-residual-gradient' },
   ]);
-  assert.equal(context.resolveDoc('newton-residual-gradient').path, 'everlasting/invisible/learning/math-theoretical/newton-residual-gradient.md');
+  assert.equal(context.resolveDoc('newton-residual-gradient').path, 'everlasting/invisible/learning/math-theoretical/published/newton-residual-gradient.md');
   assert.equal(context.resolveDoc('nested/newton-residual-gradient').title, 'Another article');
 });
 
 test('each page loads the generated catalog before the shared site script', () => {
-  for (const page of ['index.html', 'category.html', 'viewer.html', 'history.html', 'friends.html']) {
+  for (const page of ['index.html', 'category.html', 'viewer.html', 'friends.html']) {
     const html = readFileSync(resolve(root, page), 'utf8');
     const catalog = html.indexOf('src="/assets/articles/catalog.js');
     assert.ok(catalog >= 0 && catalog < html.indexOf('src="/script.js'), page);

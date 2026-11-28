@@ -551,118 +551,7 @@ a.contact-value {
   font-size: 0.86rem;
 }
 
-/* Daily passage: it is a card already, so the rule above it is drawn by a pseudo-element
-   rather than by a border, which would recolour the card's own edge. */
-.home-section-quote {
-  position: relative;
-  margin-top: 64px;
-}
-
-.home-section-quote::before {
-  position: absolute;
-  top: -31px;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: var(--section-rule);
-  content: "";
-}
-
-.refresh-panel {
-  display: grid;
-  gap: 10px;
-  padding: 20px 22px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), rgba(var(--accent-rgb), 0.02)),
-    var(--glass-4);
-}
-
-.refresh-label {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.refresh-text {
-  color: var(--heading);
-  font-family: var(--font-serif);
-  font-size: 1.22rem;
-  line-height: 1.7;
-}
-
-.refresh-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.refresh-score-meta {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 7px;
-}
-
-.refresh-meta {
-  color: var(--faint);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.refresh-history {
-  font-size: 0.86rem;
-}
-
-.score-help {
-  position: relative;
-  display: inline-grid;
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line-soft);
-  border-radius: 999px;
-  color: var(--muted);
-  cursor: help;
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.score-help::after {
-  position: absolute;
-  bottom: calc(100% + 9px);
-  left: 50%;
-  z-index: 4;
-  width: max-content;
-  max-width: 240px;
-  padding: 7px 9px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--popover-bg);
-  box-shadow: 0 12px 28px var(--code-bg);
-  color: var(--text-bright);
-  content: attr(data-tooltip);
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1.45;
-  opacity: 0;
-  pointer-events: none;
-  text-align: center;
-  transform: translateX(-50%) translateY(4px);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.score-help:hover::after,
-.score-help:focus-visible::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Title for plain documents and the history page; collection pages render their own. */
+/* Title for plain documents; collection pages render their own. */
 .page-heading {
   margin-bottom: 24px;
 }
@@ -1460,64 +1349,6 @@ a.contact-value {
   color: var(--faint);
 }
 
-.history-summary {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 18px;
-  padding: 18px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background: var(--glass-4);
-}
-
-.history-summary-title {
-  color: var(--heading);
-  font-size: 1.12rem;
-  font-weight: 720;
-}
-
-.history-summary-copy {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.history-list {
-  display: grid;
-  gap: 10px;
-}
-
-.history-item {
-  display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background: var(--glass-4);
-}
-
-.history-item.is-today {
-  border-color: rgba(var(--accent-rgb), 0.45);
-  background: rgba(var(--accent-rgb), 0.06);
-}
-
-.history-date {
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.history-quote {
-  color: var(--text-bright-4);
-  font-size: 0.98rem;
-}
-
-.history-score {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-
-
 .guestbook-submit {
   display: inline-flex;
   align-items: center;
@@ -1687,14 +1518,6 @@ a.contact-value {
 
   .contact-value {
     font-size: 0.86rem;
-  }
-
-  .refresh-panel {
-    padding: 16px 18px;
-  }
-
-  .refresh-text {
-    font-size: 1.06rem;
   }
 
   .markdown-body h1 {

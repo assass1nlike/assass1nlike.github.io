@@ -72,14 +72,11 @@ window.SiteI18n = (() => {
     '7月': 'Jul', '8月': 'Aug', '9月': 'Sep', '10月': 'Oct', '11月': 'Nov', '12月': 'Dec',
     '一': 'M', '三': 'W', '五': 'F', '少': 'Less', '多': 'More',
     '实验记录': 'Experiment Logs', '实验复盘': 'Experiment write-ups',
-    '跑过的实验的复盘：做了什么、得到什么、以及能带走什么': 'Write-ups of experiments I have run: what was done, what came out of it, and what carries over.',
+    '跑过的实验的复盘，整理结果和经验': 'Write-ups of experiments I have run: results and lessons.',
     '含 HuggingFace 资源': 'HuggingFace release', '这个板块还没有实验记录。': 'No experiment write-ups yet.',
     '正在加载实验记录…': 'Loading experiment logs…', '正在加载复盘…': 'Loading the write-up…',
     '未找到这个实验。': 'Experiment not found.', '实验文档': 'Experiment documents',
     '返回实验记录列表': 'Back to experiment logs',
-    '历史浏览': 'History', '每天刷新的候选记录': 'Daily passage archive',
-    '每天随机刷新一段文字': 'A random passage every day', '无法加载历史记录。': 'Unable to load the archive.',
-    '一个对这段文字的“诗意”的量化指标': 'A numerical estimate of how poetic this passage is',
     '自我介绍': 'About me', '知乎': 'Zhihu', '小红书': 'Xiaohongshu', '友站列表': 'Friends',
     '查看全部友站': 'View all friends', '一些朋友的博客与个人主页。': 'Blogs and personal websites by friends.',
     '本站信息': 'Site information',
@@ -110,8 +107,8 @@ window.SiteI18n = (() => {
     '还没有公开留言。': 'No public messages yet.', '匿名访客': 'Anonymous visitor', '已登录访客': 'Signed-in visitor',
   };
   // These are website UI surfaces, not arbitrary Chinese text in the document.
-  const surfaces = '[data-site-ui], [data-language-label-zh], .topbar, .category-intro, .profile-social-links, .home-intro, .refresh-panel, .friend-sites-head, .guestbook, .history-summary, .library-facets, .library-toolbar, .library-overview, .library-group-description, .library-entry-meta, .library-entry-actions, .library-pagination, .library-empty, .library-reader-head, .article-return, .document-outline, .paper-preview-intro, .paper-explorer-head, .paper-taxonomy, .paper-leaf small, .paper-filters, .paper-results-meta, .paper-status, .paper-read-link, .paper-reader-actions, .paper-back, .paper-empty, .loading-state, .error-state, .reader-annotation-hint-bar, .reader-annotation-pop, .reading-meta';
-  const content = '.language-copy, #language-toggle, #daily-quote, .history-quote, #viewer-title, .library-reader-head h1, .library-reader-content, .library-excerpt:not([data-site-ui]), .library-entry h2, .document-outline nav, .paper-reader-body, .paper-reader-title, .paper-excerpt, .paper-folder:not(.paper-all), .paper-branch summary > span, .paper-leaf > span, .doc-card-body, .project-readme-body, .guestbook-item, textarea, pre, code, mjx-container, script, style';
+  const surfaces = '[data-site-ui], [data-language-label-zh], .topbar, .category-intro, .profile-social-links, .home-intro, .friend-sites-head, .guestbook, .library-facets, .library-toolbar, .library-overview, .library-group-description, .library-entry-meta, .library-entry-actions, .library-pagination, .library-empty, .library-reader-head, .article-return, .document-outline, .paper-preview-intro, .paper-explorer-head, .paper-taxonomy, .paper-leaf small, .paper-filters, .paper-results-meta, .paper-status, .paper-read-link, .paper-reader-actions, .paper-back, .paper-empty, .loading-state, .error-state, .reader-annotation-hint-bar, .reader-annotation-pop, .reading-meta';
+  const content = '.language-copy, #language-toggle, #viewer-title, .library-reader-head h1, .library-reader-content, .library-excerpt:not([data-site-ui]), .library-entry h2, .document-outline nav, .paper-reader-body, .paper-reader-title, .paper-excerpt, .paper-folder:not(.paper-all), .paper-branch summary > span, .paper-leaf > span, .doc-card-body, .project-readme-body, .guestbook-item, textarea, pre, code, mjx-container, script, style';
   const originalText = new WeakMap();
   const originalAttributes = new WeakMap();
   const navigationStates = new WeakMap();
