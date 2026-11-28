@@ -294,7 +294,7 @@ function renderGuestbookShell(host) {
         <div>
           <h2 id="guestbook-title" class="guestbook-title">留言</h2>
           <p class="guestbook-subtitle">${guestbookState.config.authProviders.length || guestbookState.config.emailAuth
-            ? '可以匿名留言，也可以登录后用昵称留言；邮箱不会公开展示。'
+            ? '欢迎匿名或登录留言！'
             : '无需登录即可留言；取消“公开展示”后，仅站主可见。'}</p>
         </div>
         <button id="guestbook-refresh" class="icon-link guestbook-refresh" type="button">刷新</button>

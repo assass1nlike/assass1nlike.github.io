@@ -82,7 +82,7 @@ window.SiteI18n = (() => {
     '本站信息': 'Site information',
     '主要栏目': 'Main navigation',
     '匿名留言': 'Guestbook', '刷新': 'Refresh', '留言': 'Message', '发送': 'Send',
-    '可以匿名留言，也可以登录后用昵称留言；邮箱不会公开展示。': 'Leave a message anonymously or sign in to use a nickname. Your email address is not displayed publicly.',
+    '欢迎匿名或登录留言！': 'Leave a message anonymously or signed in!',
     '登录后留下身份': 'Sign in to leave your name', '也可以继续匿名留言。': 'You can also leave a message anonymously.',
     '邮箱': 'Email', '验证码': 'Verification code', '发送验证码': 'Send code', '验证并登录': 'Verify and sign in',
     '更换邮箱或重新发送': 'Change email or resend', '处理中…': 'Working…',
