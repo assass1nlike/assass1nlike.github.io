@@ -42,7 +42,7 @@ OAuth 的平台回调地址是 Supabase 的 `/auth/v1/callback`，不要填成�
 
 开源社区页面分两块。PR 与 issue 由 `scripts/export-contributions.py` 用本机 `gh` 登录拉取，只收录别人仓库里的记录，自己的仓库在 `--own` 里排除。按仓库分组，仓库按 star 数排序，数据存到 `assets/community/index.json`。自己的仓库同理由 `scripts/export-projects.py` 从 GitHub 读取 README。`--only community` 两个都刷新，网页不会实时访问 GitHub。
 
-每天自动同步由 `scripts/daily-community.ps1` 完成：Windows 计划任务 `assassinlike-community-sync` 每天 10:17 运行它，刷新两块数据、提交并推送；日志在 `scripts/.cache/daily-community.log`（不提交）。安装或重装用 `powershell -ExecutionPolicy Bypass -File scripts/install-daily-community.ps1`。
+每天自动同步由 `scripts/daily-community.ps1` 完成：Windows 计划任务 `assassinlike-community-sync` 每天 10:17 运行它，刷新 PR 与 issue、贡献日历和仓库 README，提交并推送；日志在 `scripts/.cache/daily-community.log`（不提交）。安装或重装用 `powershell -ExecutionPolicy Bypass -File scripts/install-daily-community.ps1`。
 
 论文库默认是 `D:\papers`，可用 `--source` 指定；`-m "提交说明"` 可自定义提交信息。命令提交 `assets/articles/` 下的文章副本与目录、论文数据／配置等导出结果，不提交 `everlasting/` 里的任何源文件；内容仓库的改动要在 `everlasting/` 里单独提交推送。网站代码改动仍单独提交。请在 `main` 分支、暂存区为空时运行；更新或提交失败会停止，推送失败保留本地提交，不强制覆盖远程。录用来源暂时不可用时保留已有记录，未确认情况记录在检查清单中。
 

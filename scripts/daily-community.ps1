@@ -1,4 +1,4 @@
-# Daily refresh of the community data: PRs/issues and my repositories' README files.
+# Daily refresh of the community data: PRs/issues, the contribution calendar and my repositories' README files.
 # Installed as the scheduled task "assassinlike-community-sync"; see install-daily-community.ps1.
 
 $ErrorActionPreference = 'Stop'
@@ -27,10 +27,13 @@ try {
     $output = & python -B scripts\export-contributions.py 2>&1
     Write-Log ($output -join ' | ')
     if ($LASTEXITCODE -ne 0) { throw 'export-contributions.py failed' }
+    $output = & python -B scripts\export-contributions-calendar.py 2>&1
+    Write-Log ($output -join ' | ')
+    if ($LASTEXITCODE -ne 0) { throw 'export-contributions-calendar.py failed' }
     $output = & python -B scripts\export-projects.py 2>&1
     Write-Log ($output -join ' | ')
     if ($LASTEXITCODE -ne 0) { throw 'export-projects.py failed' }
-    git add -- scripts/export-contributions.py scripts/export-projects.py scripts/projects.json assets/community assets/projects
+    git add -- scripts/export-contributions.py scripts/export-contributions-calendar.py scripts/export-projects.py scripts/projects.json assets/community assets/projects
     $changed = "$(git diff --cached --name-only)".Trim()
     if (-not $changed) {
         Write-Log 'no changes'
