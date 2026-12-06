@@ -1506,6 +1506,42 @@ async function loadProjectViewer(id) {
 }
 
 // Views and annotations sit under the title of every long-form page.
+// Sharing an article means sharing its link-preview page: crawlers read the Open Graph tags
+// there, then the page redirects to the reader. The URLs are built by scripts/export-share.py.
+window.SiteShare = (() => {
+  function label(button, zh, en) {
+    button.dataset.languageLabelZh = zh;
+    button.dataset.languageLabelEn = en;
+    button.textContent = document.documentElement.lang === 'en' ? en : zh;
+  }
+
+  function add(container, title, slug) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'reading-share';
+    label(button, '分享', 'Share');
+    button.addEventListener('click', async () => {
+      const url = `${window.location.origin}/share/${encodeURIComponent(slug)}/`;
+      if (navigator.share) {
+        try { await navigator.share({ title, url }); return; }
+        catch (error) { if (error?.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        label(button, '已复制链接', 'Link copied');
+      } catch (_error) {
+        window.prompt('复制链接', url);
+        return;
+      }
+      setTimeout(() => label(button, '分享', 'Share'), 2000);
+    });
+    container.append(button);
+    return button;
+  }
+
+  return { add };
+})();
+
 async function mountReadingMeta(host, key) {
   if (!window.ReaderData || !key) return;
   const head = host.querySelector('.library-reader-head') || host.querySelector('.paper-title-row') || null;
@@ -1516,6 +1552,8 @@ async function mountReadingMeta(host, key) {
   strip.dataset.siteUi = '';
   strip.innerHTML = '<span class="reading-views" hidden></span><span class="reader-annotation-count"></span>';
   anchor.after(strip);
+  const doc = resolveDoc(key);
+  if (doc?.share) window.SiteShare?.add(strip, doc.title, doc.share);
   const viewHost = strip.querySelector('.reading-views');
   const total = await window.ReaderData.countView(key);
   if (total !== null && total !== undefined) {

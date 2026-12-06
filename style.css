@@ -1900,6 +1900,15 @@ a.contact-value {
   font-size: 0.76rem;
 }
 .reading-meta:empty { display: none; }
+.reading-share {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.reading-share:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 .reader-annotation-mark {
   background: rgba(var(--accent-rgb), 0.22);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.55);

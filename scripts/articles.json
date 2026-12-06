@@ -20,9 +20,6 @@
             "published/unlearning-akg.md",
             "published/AKG.md"
           ]
-        },
-        {
-          "path": "everlasting/invisible/learning/preliminaries.md"
         }
       ]
     },
@@ -44,7 +41,7 @@
     "experience": {
       "sources": [
         {
-          "path": "everlasting/invisible/abstract"
+          "path": "everlasting/work/FangcunAI/empirical/abstract"
         }
       ]
     }
@@ -145,6 +142,12 @@
       "title": "AKG 分解",
       "publicId": "AKG",
       "publishedAt": "2026-11-15"
+    },
+    "everlasting/work/FangcunAI/empirical/abstract/deepseek-v4-1-flash-safety-eval.md": {
+      "publishedAt": "2026-10-26"
+    },
+    "everlasting/work/FangcunAI/empirical/abstract/fangcuncyber-cybergym.md": {
+      "publishedAt": "2026-09-03"
     }
   }
 }

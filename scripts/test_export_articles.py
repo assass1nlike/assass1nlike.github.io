@@ -22,9 +22,11 @@ class ArticleCatalogTests(unittest.TestCase):
         config = json.loads(json.dumps(self.config))
         config['categories']['invisible']['sources'][0].pop('files')
         self.write('scripts/articles.json', json.dumps(config, ensure_ascii=False))
-        for directory in ['learning/math-theoretical', 'others/annual', 'tech', 'abstract']:
-            (self.site / 'everlasting/invisible' / directory).mkdir(parents=True)
-        self.write('everlasting/invisible/learning/preliminaries.md', '# opinions')
+        for settings in self.config['categories'].values():
+            for source in settings['sources']:
+                if source['path'].endswith('.md'):
+                    continue
+                (self.site / source['path']).mkdir(parents=True, exist_ok=True)
 
     def write(self, name, content):
         path = self.site / name
@@ -52,7 +54,7 @@ class ArticleCatalogTests(unittest.TestCase):
         for path, text in files.items():
             self.write(path, text)
         docs = self.export()
-        self.assertEqual(len(docs), 4)
+        self.assertEqual(len(docs), 3)
         self.assertEqual({doc['category'] for doc in docs}, {'invisible', 'minors', 'tech'})
         learning = next(doc for doc in docs if doc['title'] == 'Learning title')
         self.assertEqual(learning['publicId'], 'math/note')
@@ -76,10 +78,9 @@ class ArticleCatalogTests(unittest.TestCase):
             self.write(f'everlasting/invisible/others/annual/{year}.md', f'# {year} 年终总结')
         docs = self.export()
         self.assertEqual([doc['publicId'] for doc in docs if doc['category'] == 'invisible'],
-                         ['a-new-note', 'closeness-generalization', 'newton-residual-gradient', 'preliminaries'])
+                         ['a-new-note', 'closeness-generalization', 'newton-residual-gradient'])
         self.assertEqual([doc['title'] for doc in docs if doc['category'] == 'minors'],
                          [f'{year} 年终总结' for year in [2026, 2025, 2024, 2023]])
-        self.assertTrue(next(doc for doc in docs if doc.get('publicId') == 'preliminaries')['outlinePreview'])
 
     def test_rename_edit_delete_and_repeat_export(self):
         old = self.write('everlasting/invisible/others/annual/old.md', '# Old')
@@ -184,8 +185,7 @@ class ArticleCatalogTests(unittest.TestCase):
             self.write(f"{source['path']}/{name}", f'# {name}')
         self.write(f"{source['path']}/private-draft.md", '# Private draft')
         learning = {doc['path'] for doc in self.export() if doc['category'] == 'invisible'}
-        self.assertEqual(learning, {f"{source['path']}/{name}" for name in source['files']}
-                         | {'everlasting/invisible/learning/preliminaries.md'})
+        self.assertEqual(learning, {f"{source['path']}/{name}" for name in source['files']})
         (self.site / source['path'] / source['files'][0]).unlink()
         with self.assertRaises(FileNotFoundError):
             self.export()

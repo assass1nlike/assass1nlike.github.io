@@ -6,7 +6,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "AKG",
-    "publishedAt": "2026-11-15"
+    "publishedAt": "2026-11-15",
+    "share": "akg"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/two-task-convergence.md",
@@ -15,7 +16,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "two-task-convergence",
-    "publishedAt": "2026-09-10"
+    "publishedAt": "2026-09-10",
+    "share": "two-task-convergence"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/smooth-strongly-convex-sgd.md",
@@ -24,7 +26,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "smooth-strongly-convex-sgd",
-    "publishedAt": "2026-09-08"
+    "publishedAt": "2026-09-08",
+    "share": "smooth-strongly-convex-sgd"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/positive-gram-sgd.md",
@@ -33,7 +36,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "positive-gram-sgd",
-    "publishedAt": "2026-09-06"
+    "publishedAt": "2026-09-06",
+    "share": "positive-gram-sgd"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/least-squares-existence.md",
@@ -42,7 +46,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "least-squares-existence",
-    "publishedAt": "2026-09-04"
+    "publishedAt": "2026-09-04",
+    "share": "least-squares-existence"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/least-squares-gd.md",
@@ -51,7 +56,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "least-squares-gd",
-    "publishedAt": "2026-09-02"
+    "publishedAt": "2026-09-02",
+    "share": "least-squares-gd"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/unlearning-akg.md",
@@ -60,7 +66,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "unlearning-akg",
-    "publishedAt": "2026-08-31"
+    "publishedAt": "2026-08-31",
+    "share": "unlearning-akg"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/certified-removal.md",
@@ -69,7 +76,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "certified-removal",
-    "publishedAt": "2026-08-30"
+    "publishedAt": "2026-08-30",
+    "share": "certified-removal"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/nexus-implicit-bias.md",
@@ -78,7 +86,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "nexus-implicit-bias",
-    "publishedAt": "2026-08-28"
+    "publishedAt": "2026-08-28",
+    "share": "nexus-implicit-bias"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/closeness-gradient-similarity.md",
@@ -87,7 +96,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "closeness-gradient-similarity",
-    "publishedAt": "2026-08-26"
+    "publishedAt": "2026-08-26",
+    "share": "closeness-gradient-similarity"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/newton-output-distribution.md",
@@ -96,7 +106,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "newton-output-distribution",
-    "publishedAt": "2026-08-24"
+    "publishedAt": "2026-08-24",
+    "share": "newton-output-distribution"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/closeness-generalization.md",
@@ -105,7 +116,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "closeness-generalization",
-    "publishedAt": "2026-08-22"
+    "publishedAt": "2026-08-22",
+    "share": "closeness-generalization"
   },
   {
     "path": "everlasting/invisible/learning/math-theoretical/published/newton-residual-gradient.md",
@@ -114,17 +126,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "publicId": "newton-residual-gradient",
-    "publishedAt": "2026-08-20"
-  },
-  {
-    "path": "everlasting/invisible/learning/preliminaries.md",
-    "title": "补一些非常basic的知识",
-    "category": "invisible",
-    "aliases": [],
-    "hidePath": true,
-    "publicId": "preliminaries",
-    "publishedAt": "2026-07-15",
-    "outlinePreview": true
+    "publishedAt": "2026-08-20",
+    "share": "newton-residual-gradient"
   },
   {
     "path": "everlasting/invisible/others/annual/2025.md",
@@ -133,7 +136,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "collection": "annual",
-    "publishedAt": "2026-02-18"
+    "publishedAt": "2026-02-18",
+    "share": "minors-2025"
   },
   {
     "path": "everlasting/invisible/others/annual/2024.md",
@@ -142,7 +146,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "collection": "annual",
-    "publishedAt": "2025-01-30"
+    "publishedAt": "2025-01-30",
+    "share": "minors-2024"
   },
   {
     "path": "everlasting/invisible/others/annual/2023.md",
@@ -151,7 +156,8 @@ window.ArticleCatalog = [
     "aliases": [],
     "hidePath": true,
     "collection": "annual",
-    "publishedAt": "2024-02-11"
+    "publishedAt": "2024-02-11",
+    "share": "minors-2023"
   },
   {
     "path": "everlasting/invisible/tech/vscode-remote-ext-command-not-found.md",
@@ -159,7 +165,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-22"
+    "publishedAt": "2026-11-22",
+    "share": "tech-vscode-remote-ext-command-not-found"
   },
   {
     "path": "everlasting/invisible/tech/cc-env-or-folder.md",
@@ -167,7 +174,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-11"
+    "publishedAt": "2026-11-11",
+    "share": "tech-cc-env-or-folder"
   },
   {
     "path": "everlasting/invisible/tech/chatgpt-latex-rendering.md",
@@ -175,7 +183,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-05"
+    "publishedAt": "2026-11-05",
+    "share": "tech-chatgpt-latex-rendering"
   },
   {
     "path": "everlasting/invisible/tech/claude-code-npm-update-fix.md",
@@ -183,7 +192,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-05"
+    "publishedAt": "2026-11-05",
+    "share": "tech-claude-code-npm-update-fix"
   },
   {
     "path": "everlasting/invisible/tech/claude-code-pdf-read-password-error.md",
@@ -191,7 +201,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-05"
+    "publishedAt": "2026-11-05",
+    "share": "tech-claude-code-pdf-read-password-error"
   },
   {
     "path": "everlasting/invisible/tech/codex-resume-hang.md",
@@ -199,7 +210,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-11-05"
+    "publishedAt": "2026-11-05",
+    "share": "tech-codex-resume-hang"
   },
   {
     "path": "everlasting/invisible/tech/ssh conda init.md",
@@ -207,7 +219,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-20"
+    "publishedAt": "2026-09-20",
+    "share": "tech-ssh-conda-init"
   },
   {
     "path": "everlasting/invisible/tech/remote-ssh.md",
@@ -215,7 +228,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-12"
+    "publishedAt": "2026-09-12",
+    "share": "tech-remote-ssh"
   },
   {
     "path": "everlasting/invisible/tech/auto_restart-fix.md",
@@ -223,7 +237,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-09"
+    "publishedAt": "2026-09-09",
+    "share": "tech-auto-restart-fix"
   },
   {
     "path": "everlasting/invisible/tech/cc-router-usage.md",
@@ -231,7 +246,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-09"
+    "publishedAt": "2026-09-09",
+    "share": "tech-cc-router-usage"
   },
   {
     "path": "everlasting/invisible/tech/codex_usage.md",
@@ -239,7 +255,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-09"
+    "publishedAt": "2026-09-09",
+    "share": "tech-codex-usage"
   },
   {
     "path": "everlasting/invisible/tech/eval_remote_env_workflow.md",
@@ -247,7 +264,8 @@ window.ArticleCatalog = [
     "category": "tech",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-06-08"
+    "publishedAt": "2026-06-08",
+    "share": "tech-eval-remote-env-workflow"
   },
   {
     "path": "everlasting/invisible/tech/deepseed_jailbreak.md",
@@ -262,7 +280,8 @@ window.ArticleCatalog = [
       "everlasting/invisible/tech/std/deepseed_jailbreak.md"
     ],
     "hidePath": true,
-    "publishedAt": "2026-05-29"
+    "publishedAt": "2026-05-29",
+    "share": "tech-deepseed-jailbreak"
   },
   {
     "path": "everlasting/invisible/tech/claude_web_tool_issues.md",
@@ -276,22 +295,25 @@ window.ArticleCatalog = [
       "everlasting/invisible/tech/std/claude_web_tool_issues.md"
     ],
     "hidePath": true,
-    "publishedAt": "2026-05-20"
+    "publishedAt": "2026-05-20",
+    "share": "tech-claude-web-tool-issues"
   },
   {
-    "path": "everlasting/invisible/abstract/deepseek-v4-1-flash-safety-eval.md",
+    "path": "everlasting/work/FangcunAI/empirical/abstract/deepseek-v4-1-flash-safety-eval.md",
     "title": "DeepSeek V4.1 Flash-1017 全面安全评测",
     "category": "experience",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-10-26"
+    "publishedAt": "2026-10-26",
+    "share": "experience-deepseek-v4-1-flash-safety-eval"
   },
   {
-    "path": "everlasting/invisible/abstract/fangcuncyber-cybergym.md",
+    "path": "everlasting/work/FangcunAI/empirical/abstract/fangcuncyber-cybergym.md",
     "title": "FangcunCyber：CyberGym Level 1 成功率 91.3%",
     "category": "experience",
     "aliases": [],
     "hidePath": true,
-    "publishedAt": "2026-09-03"
+    "publishedAt": "2026-09-03",
+    "share": "experience-fangcuncyber-cybergym"
   }
 ];

@@ -100,6 +100,8 @@ window.Experiments = (() => {
       <div class="library-reader-workspace without-outline"><div class="library-reader-content">${body.innerHTML}</div></div>`;
     enhanceMarkdownHost(host);
     const key = 'experiments/' + chosen.file;
+    const meta = host.querySelector('.reading-meta');
+    if (meta) window.SiteShare?.add(meta, `${project.title} · ${chosen.title}`, `exp-${project.id}-${chosen.id}`);
     window.ReaderAnnotate?.init(host.querySelector('.library-reader-content'), key);
     window.ReaderData?.countView(key).then((total) => {
       const views = host.querySelector('.reading-views');

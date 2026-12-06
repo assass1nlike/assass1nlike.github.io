@@ -20,7 +20,7 @@ def publication_paths(root, only):
     scopes = []
     if only in ('all', 'articles'):
         # Sources live in the private everlasting/ repository; only the exported copies are published.
-        scopes += ['scripts/articles.json', 'assets/articles']
+        scopes += ['scripts/articles.json', 'assets/articles', 'assets/share', 'share']
     if only in ('all', 'experiments'):
         scopes += ['scripts/export-experiments.py', 'scripts/experiments.json', 'assets/experiments']
     scopes += ['scripts/export-search-index.py', 'assets/search-index.js']
@@ -72,6 +72,9 @@ def publish(root=ROOT, *, only='all', source=Path(r'D:\papers'), message='Update
         run(root, sys.executable, '-B', 'scripts/update-paper-publications.py', '--deep', '--source', str(source))
     if only in ('all', 'experiments'):
         run(root, sys.executable, '-B', 'scripts/export-experiments.py')
+    # Cards read the catalog and the experiment index, so this runs after both.
+    if only in ('all', 'articles', 'experiments'):
+        run(root, sys.executable, '-B', 'scripts/export-share.py')
     # Last, so it indexes whatever the exporters above just wrote.
     if only in ('all', 'articles', 'papers', 'experiments'):
         run(root, sys.executable, '-B', 'scripts/export-search-index.py')

@@ -129,6 +129,18 @@ def publish_copies(site, content, documents):
         shutil.copyfile(source, target)
 
 
+def share_slug(doc, taken):
+    """A filesystem-safe name for the article's link-preview page under s/."""
+    base = doc.get('publicId') or f"{doc['category']}-{Path(doc['path']).stem}"
+    slug = re.sub(r'[^a-z0-9]+', '-', base.casefold()).strip('-') or 'article'
+    candidate, counter = slug, 2
+    while candidate in taken:
+        candidate = f'{slug}-{counter}'
+        counter += 1
+    taken.add(candidate)
+    return candidate
+
+
 def export_articles(site):
     site = site.resolve()
     content = site / CONTENT
@@ -190,6 +202,9 @@ def export_articles(site):
             (doc for doc in documents if doc['category'] == category),
             key=lambda doc: doc['publishedAt'], reverse=True,
         ))
+    taken = set()
+    for doc in ordered:
+        doc['share'] = share_slug(doc, taken)
 
     publish_copies(site, content, ordered)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -103,7 +103,8 @@ class PublishTests(unittest.TestCase):
             'scripts/export-articles.py', 'scripts/export-contributions.py',
             'scripts/export-contributions-calendar.py', 'scripts/export-projects.py',
             'scripts/export-paper-tree.py', 'scripts/update-paper-publications.py',
-            'scripts/export-experiments.py', 'scripts/export-search-index.py'])
+            'scripts/export-experiments.py', 'scripts/export-share.py',
+            'scripts/export-search-index.py'])
         self.assertIn('--deep', calls[5])
         self.assertEqual(calls[4][-1], 'custom-papers')
 
