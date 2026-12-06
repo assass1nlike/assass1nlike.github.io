@@ -258,9 +258,14 @@ window.ArticleLibrary = (() => {
     host.closest('.page-shell')?.classList.add('library-reader-shell');
     const back = host.querySelector('.article-return');
     const outline = host.querySelector('.document-outline');
+    // The reading-meta strip was inserted before the header existed; it belongs under the
+    // header, not inside the prose, where it would also hide the article's own H1.
+    const meta = host.querySelector('.reading-meta');
     const content = document.createElement('div');
     content.className = 'library-reader-content';
-    Array.from(host.childNodes).filter((node) => node !== back && node !== outline).forEach((node) => content.append(node));
+    Array.from(host.childNodes)
+      .filter((node) => node !== back && node !== outline && node !== meta)
+      .forEach((node) => content.append(node));
     const wordCount = countWords(content);
     const empty = Boolean(content.querySelector('.loading-state'));
     if (empty) content.querySelector('.loading-state').textContent = simple ? 'No content found.' : '正文正在整理中。';
@@ -286,6 +291,7 @@ window.ArticleLibrary = (() => {
       if (!outline.querySelector('nav li')) outline.remove();
     }
     host.append(header);
+    if (meta) header.after(meta);
     const workspace = document.createElement('div');
     workspace.className = 'library-reader-workspace';
     if (outline && category.minimal) {
