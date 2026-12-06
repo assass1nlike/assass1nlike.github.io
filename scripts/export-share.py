@@ -319,14 +319,13 @@ def prune(folder, keep, extra=()):
     if not folder.exists():
         return
     for item in list(folder.iterdir()):
-        if item.name in keep or item.name in extra:
+        # A card is <slug>.png and a page is a <slug>/ directory; both are protected by slug.
+        if item.stem in keep or item.stem in extra:
             continue
         if item.is_dir():
             shutil.rmtree(item)
         else:
-            name = item.stem if item.suffix == '.png' else item.name
-            if name not in keep:
-                item.unlink()
+            item.unlink()
 
 
 def _quote(value):
