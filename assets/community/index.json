@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:17:10Z",
+  "generatedAt": "2026-12-08T02:17:15Z",
   "author": "assass1nlike",
   "repositories": [
     {
@@ -84,7 +84,7 @@
           "number": 13594,
           "title": "`WindowsWorkspaceBackend` returns PowerShell errors as raw `#< CLIXML` in `stderr` on Windows PowerShell 5.1",
           "url": "https://github.com/pydantic/pydantic-ai/issues/13594",
-          "state": "open",
+          "state": "closed",
           "createdAt": "2026-11-16"
         },
         {
