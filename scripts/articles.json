@@ -113,25 +113,6 @@
       "publishedAt": "2026-09-10",
       "publicId": "two-task-convergence"
     },
-    "everlasting/invisible/tech/claude_web_tool_issues.md": {
-      "aliases": [
-        "claude_web_tool_issues",
-        "claude_web_tool_issues.md",
-        "Claude 网页端工具调用问题总结",
-        "everlasting/tech/std/claude_web_tool_issues.md",
-        "everlasting/invisible/tech/std/claude_web_tool_issues.md"
-      ]
-    },
-    "everlasting/invisible/tech/deepseed_jailbreak.md": {
-      "aliases": [
-        "deepseed_jailbreak",
-        "deepseed_jailbreak.md",
-        "deepseek jailbreak",
-        "deepseed jailbreak",
-        "everlasting/tech/std/deepseed_jailbreak.md",
-        "everlasting/invisible/tech/std/deepseed_jailbreak.md"
-      ]
-    },
     "everlasting/invisible/abstract/deepseek-v4-1-flash-safety-eval.md": {
       "publishedAt": "2026-10-26"
     },
@@ -148,6 +129,122 @@
     },
     "everlasting/work/FangcunAI/empirical/abstract/fangcuncyber-cybergym.md": {
       "publishedAt": "2026-09-03"
+    },
+    "everlasting/invisible/tech/claude-code/cc-env-or-folder.md": {
+      "publishedAt": "2026-11-11",
+      "aliases": [
+        "everlasting/invisible/tech/cc-env-or-folder.md",
+        "everlasting/invisible/tech/cc-env-or-folder"
+      ]
+    },
+    "everlasting/invisible/tech/claude-code/cc-router-usage.md": {
+      "publishedAt": "2026-09-09",
+      "aliases": [
+        "everlasting/invisible/tech/cc-router-usage.md",
+        "everlasting/invisible/tech/cc-router-usage"
+      ]
+    },
+    "everlasting/invisible/tech/claude-code/claude-code-context-control.md": {
+      "publishedAt": "2026-12-10",
+      "aliases": [
+        "everlasting/invisible/tech/claude-code-context-control.md",
+        "everlasting/invisible/tech/claude-code-context-control"
+      ]
+    },
+    "everlasting/invisible/tech/claude-code/claude-code-npm-update-fix.md": {
+      "publishedAt": "2026-11-05",
+      "aliases": [
+        "everlasting/invisible/tech/claude-code-npm-update-fix.md",
+        "everlasting/invisible/tech/claude-code-npm-update-fix"
+      ]
+    },
+    "everlasting/invisible/tech/claude-code/claude-code-pdf-read-password-error.md": {
+      "publishedAt": "2026-11-05",
+      "aliases": [
+        "everlasting/invisible/tech/claude-code-pdf-read-password-error.md",
+        "everlasting/invisible/tech/claude-code-pdf-read-password-error"
+      ]
+    },
+    "everlasting/invisible/tech/codex/codex-resume-hang.md": {
+      "publishedAt": "2026-11-05",
+      "aliases": [
+        "everlasting/invisible/tech/codex-resume-hang.md",
+        "everlasting/invisible/tech/codex-resume-hang"
+      ]
+    },
+    "everlasting/invisible/tech/codex/codex_usage.md": {
+      "publishedAt": "2026-09-09",
+      "aliases": [
+        "everlasting/invisible/tech/codex_usage.md",
+        "everlasting/invisible/tech/codex_usage"
+      ]
+    },
+    "everlasting/invisible/tech/ai-products/chatgpt-latex-rendering.md": {
+      "publishedAt": "2026-11-05",
+      "aliases": [
+        "everlasting/invisible/tech/chatgpt-latex-rendering.md",
+        "everlasting/invisible/tech/chatgpt-latex-rendering"
+      ]
+    },
+    "everlasting/invisible/tech/ai-products/claude_web_tool_issues.md": {
+      "publishedAt": "2026-05-20",
+      "aliases": [
+        "everlasting/invisible/tech/claude_web_tool_issues.md",
+        "everlasting/invisible/tech/claude_web_tool_issues",
+        "claude_web_tool_issues",
+        "claude_web_tool_issues.md",
+        "Claude 网页端工具调用问题总结",
+        "everlasting/tech/std/claude_web_tool_issues.md",
+        "everlasting/invisible/tech/std/claude_web_tool_issues.md"
+      ]
+    },
+    "everlasting/invisible/tech/ai-products/deepseed_jailbreak.md": {
+      "publishedAt": "2026-05-29",
+      "aliases": [
+        "everlasting/invisible/tech/deepseed_jailbreak.md",
+        "everlasting/invisible/tech/deepseed_jailbreak",
+        "deepseed_jailbreak",
+        "deepseed_jailbreak.md",
+        "deepseek jailbreak",
+        "deepseed jailbreak",
+        "everlasting/tech/std/deepseed_jailbreak.md",
+        "everlasting/invisible/tech/std/deepseed_jailbreak.md"
+      ]
+    },
+    "everlasting/invisible/tech/remote-env/eval_remote_env_workflow.md": {
+      "publishedAt": "2026-06-08",
+      "aliases": [
+        "everlasting/invisible/tech/eval_remote_env_workflow.md",
+        "everlasting/invisible/tech/eval_remote_env_workflow"
+      ]
+    },
+    "everlasting/invisible/tech/remote-env/remote-ssh.md": {
+      "publishedAt": "2026-09-12",
+      "aliases": [
+        "everlasting/invisible/tech/remote-ssh.md",
+        "everlasting/invisible/tech/remote-ssh"
+      ]
+    },
+    "everlasting/invisible/tech/remote-env/ssh conda init.md": {
+      "publishedAt": "2026-09-20",
+      "aliases": [
+        "everlasting/invisible/tech/ssh conda init.md",
+        "everlasting/invisible/tech/ssh conda init"
+      ]
+    },
+    "everlasting/invisible/tech/remote-env/vscode-remote-ext-command-not-found.md": {
+      "publishedAt": "2026-11-22",
+      "aliases": [
+        "everlasting/invisible/tech/vscode-remote-ext-command-not-found.md",
+        "everlasting/invisible/tech/vscode-remote-ext-command-not-found"
+      ]
+    },
+    "everlasting/invisible/tech/local-system/auto_restart-fix.md": {
+      "publishedAt": "2026-09-09",
+      "aliases": [
+        "everlasting/invisible/tech/auto_restart-fix.md",
+        "everlasting/invisible/tech/auto_restart-fix"
+      ]
     }
   }
 }

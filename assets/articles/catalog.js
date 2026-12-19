@@ -160,118 +160,168 @@ window.ArticleCatalog = [
     "share": "minors-2023"
   },
   {
-    "path": "everlasting/invisible/tech/vscode-remote-ext-command-not-found.md",
+    "path": "everlasting/invisible/tech/claude-code/claude-code-context-control.md",
+    "title": "claude-code-context-control",
+    "category": "tech",
+    "aliases": [
+      "everlasting/invisible/tech/claude-code-context-control.md",
+      "everlasting/invisible/tech/claude-code-context-control"
+    ],
+    "hidePath": true,
+    "publishedAt": "2026-12-10",
+    "share": "tech-claude-code-context-control"
+  },
+  {
+    "path": "everlasting/invisible/tech/remote-env/vscode-remote-ext-command-not-found.md",
     "title": "VS Code Remote-SSH 下扩展快捷键报 command not found",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/vscode-remote-ext-command-not-found.md",
+      "everlasting/invisible/tech/vscode-remote-ext-command-not-found"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-22",
     "share": "tech-vscode-remote-ext-command-not-found"
   },
   {
-    "path": "everlasting/invisible/tech/cc-env-or-folder.md",
+    "path": "everlasting/invisible/tech/claude-code/cc-env-or-folder.md",
     "title": "cc-env-or-folder",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/cc-env-or-folder.md",
+      "everlasting/invisible/tech/cc-env-or-folder"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-11",
     "share": "tech-cc-env-or-folder"
   },
   {
-    "path": "everlasting/invisible/tech/chatgpt-latex-rendering.md",
+    "path": "everlasting/invisible/tech/ai-products/chatgpt-latex-rendering.md",
     "title": "为 Windows ChatGPT 启用单美元符号公式渲染",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/chatgpt-latex-rendering.md",
+      "everlasting/invisible/tech/chatgpt-latex-rendering"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-05",
     "share": "tech-chatgpt-latex-rendering"
   },
   {
-    "path": "everlasting/invisible/tech/claude-code-npm-update-fix.md",
+    "path": "everlasting/invisible/tech/claude-code/claude-code-npm-update-fix.md",
     "title": "服务器上 Claude Code 更新失败的排查与修复",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/claude-code-npm-update-fix.md",
+      "everlasting/invisible/tech/claude-code-npm-update-fix"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-05",
     "share": "tech-claude-code-npm-update-fix"
   },
   {
-    "path": "everlasting/invisible/tech/claude-code-pdf-read-password-error.md",
+    "path": "everlasting/invisible/tech/claude-code/claude-code-pdf-read-password-error.md",
     "title": "Claude Code 读 PDF 误报 \"PDF is password-protected\" 的定位与解决",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/claude-code-pdf-read-password-error.md",
+      "everlasting/invisible/tech/claude-code-pdf-read-password-error"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-05",
     "share": "tech-claude-code-pdf-read-password-error"
   },
   {
-    "path": "everlasting/invisible/tech/codex-resume-hang.md",
+    "path": "everlasting/invisible/tech/codex/codex-resume-hang.md",
     "title": "Codex `resume` 卡死排查与修复",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/codex-resume-hang.md",
+      "everlasting/invisible/tech/codex-resume-hang"
+    ],
     "hidePath": true,
     "publishedAt": "2026-11-05",
     "share": "tech-codex-resume-hang"
   },
   {
-    "path": "everlasting/invisible/tech/ssh conda init.md",
+    "path": "everlasting/invisible/tech/remote-env/ssh conda init.md",
     "title": "SSH 登录后 Conda 初始化卡顿排查记录",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/ssh conda init.md",
+      "everlasting/invisible/tech/ssh conda init"
+    ],
     "hidePath": true,
     "publishedAt": "2026-09-20",
     "share": "tech-ssh-conda-init"
   },
   {
-    "path": "everlasting/invisible/tech/remote-ssh.md",
+    "path": "everlasting/invisible/tech/remote-env/remote-ssh.md",
     "title": "Remote-SSH 连接故障排查与修复记录",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/remote-ssh.md",
+      "everlasting/invisible/tech/remote-ssh"
+    ],
     "hidePath": true,
     "publishedAt": "2026-09-12",
     "share": "tech-remote-ssh"
   },
   {
-    "path": "everlasting/invisible/tech/auto_restart-fix.md",
-    "title": "蓝屏事件原因与修复记录",
-    "category": "tech",
-    "aliases": [],
-    "hidePath": true,
-    "publishedAt": "2026-09-09",
-    "share": "tech-auto-restart-fix"
-  },
-  {
-    "path": "everlasting/invisible/tech/cc-router-usage.md",
+    "path": "everlasting/invisible/tech/claude-code/cc-router-usage.md",
     "title": "Claude Code Router 配置与会话恢复手册",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/cc-router-usage.md",
+      "everlasting/invisible/tech/cc-router-usage"
+    ],
     "hidePath": true,
     "publishedAt": "2026-09-09",
     "share": "tech-cc-router-usage"
   },
   {
-    "path": "everlasting/invisible/tech/codex_usage.md",
+    "path": "everlasting/invisible/tech/codex/codex_usage.md",
     "title": "ChatGPT Codex 订阅额度折算为 API 费用的完整调查报告",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/codex_usage.md",
+      "everlasting/invisible/tech/codex_usage"
+    ],
     "hidePath": true,
     "publishedAt": "2026-09-09",
     "share": "tech-codex-usage"
   },
   {
-    "path": "everlasting/invisible/tech/eval_remote_env_workflow.md",
+    "path": "everlasting/invisible/tech/local-system/auto_restart-fix.md",
+    "title": "蓝屏事件原因与修复记录",
+    "category": "tech",
+    "aliases": [
+      "everlasting/invisible/tech/auto_restart-fix.md",
+      "everlasting/invisible/tech/auto_restart-fix"
+    ],
+    "hidePath": true,
+    "publishedAt": "2026-09-09",
+    "share": "tech-auto-restart-fix"
+  },
+  {
+    "path": "everlasting/invisible/tech/remote-env/eval_remote_env_workflow.md",
     "title": "基于火山云平台、OSWorld 的标准化评估环境工作流",
     "category": "tech",
-    "aliases": [],
+    "aliases": [
+      "everlasting/invisible/tech/eval_remote_env_workflow.md",
+      "everlasting/invisible/tech/eval_remote_env_workflow"
+    ],
     "hidePath": true,
     "publishedAt": "2026-06-08",
     "share": "tech-eval-remote-env-workflow"
   },
   {
-    "path": "everlasting/invisible/tech/deepseed_jailbreak.md",
+    "path": "everlasting/invisible/tech/ai-products/deepseed_jailbreak.md",
     "title": "deepseed_jailbreak",
     "category": "tech",
     "aliases": [
+      "everlasting/invisible/tech/deepseed_jailbreak.md",
+      "everlasting/invisible/tech/deepseed_jailbreak",
       "deepseed_jailbreak",
       "deepseed_jailbreak.md",
       "deepseek jailbreak",
@@ -284,10 +334,12 @@ window.ArticleCatalog = [
     "share": "tech-deepseed-jailbreak"
   },
   {
-    "path": "everlasting/invisible/tech/claude_web_tool_issues.md",
+    "path": "everlasting/invisible/tech/ai-products/claude_web_tool_issues.md",
     "title": "Claude 网页端工具调用问题总结",
     "category": "tech",
     "aliases": [
+      "everlasting/invisible/tech/claude_web_tool_issues.md",
+      "everlasting/invisible/tech/claude_web_tool_issues",
       "claude_web_tool_issues",
       "claude_web_tool_issues.md",
       "Claude 网页端工具调用问题总结",
